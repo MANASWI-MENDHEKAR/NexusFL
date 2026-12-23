@@ -33,7 +33,7 @@ Federated learning lets hospitals or banks train one shared model without sharin
 
 Attackers flagged in Round 1 and banned by Round 3, with zero honest clients wrongly banned. At 70% attackers Trust-Score fails (1.4% on the live dashboard run), because attackers become the majority and define the median.
 
-![Pair 1 results](docs/images/pair1_results.png)
+![Pair 1 results](NexusFL_repo_starter/NexusFL/docs/images/pair1_results.png)
 
 **Pair 2: Label-flipping vs Multi-Krum v3**
 
@@ -46,12 +46,12 @@ Attackers flagged in Round 1 and banned by Round 3, with zero honest clients wro
 
 At 40%, Multi-Krum v3 beats built-in Krum by 81.5 percentage points. Trade-off: the conservative `min_keep = 6` setting temporarily flagged 4 honest clients in the live run while catching 4/4 attackers.
 
-![Pair 2 results](docs/images/pair2_results.png)
+![Pair 2 results](NexusFL_repo_starter/NexusFL/docs/images/pair2_results.png)
 
 ## Dashboard
 
-![Accuracy tab](docs/images/dashboard_accuracy.png)
-![Clients and Detection tab](docs/images/dashboard_clients_detection.png)
+![Accuracy tab](NexusFL_repo_starter/NexusFL/docs/images/dashboard_accuracy.png))
+![Clients and Detection tab](NexusFL_repo_starter/NexusFL/docs/images/dashboard_clients_detection.png)
 
 ## Repository structure
 
