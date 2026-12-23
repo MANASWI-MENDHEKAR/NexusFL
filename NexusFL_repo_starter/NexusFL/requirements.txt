@@ -1,0 +1,9 @@
+# Unpinned on purpose; pin to the versions from your Kaggle run (pip freeze) before the final commit.
+flwr[simulation]
+torch
+torchvision
+numpy
+pandas
+scikit-learn
+streamlit
+plotly
