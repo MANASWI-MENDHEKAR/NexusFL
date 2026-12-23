@@ -54,57 +54,39 @@ At 40%, Multi-Krum v3 beats built-in Krum by 81.5 percentage points. Trade-off: 
 
 ## Repository structure
 
-> TODO: adjust this tree to match your actual folders before publishing.
-
 ```
 NexusFL/
-├── model.py                  # 8-layer CNN
-├── dataset.py                # FashionMNIST loading and client partitions
-├── attacks/
-│   ├── scaling_attack.py     # update-scaling (canonical / manual / stealth)
-│   └── label_flip.py         # LabelFlippingDataset
-├── trust_score.py            # Trust-Score + TrustTracker (Pair 1)
-├── strategy.py               # TrustDefenseStrategy (Flower strategy)
-├── multi_krum.py             # Custom Multi-Krum v3 logic (Pair 2)
-├── multi_krum_strategy.py    # MultiKrumStrategy (Flower strategy)
-├── nexusfl_logger.py         # LoggingStrategy, 14-column CSV logger, PCA
-├── sweep_pair1.py            # automated sweep, Pair 1
-├── sweep_pair2.py            # automated sweep, Pair 2
-├── dashboard/
-│   ├── app.py                # Streamlit dashboard (5 tabs)
-│   └── loader.py             # reads and caches the CSV logs
-├── results/                  # real_runs_pair1.csv, real_runs_pair1.1.csv, real_runs.csv
-├── docs/                     # report, slides, images
+├── fashionmnist-update-trust.ipynb   # Pair 1: update-scaling attack vs Trust-Score defense (model, data, attack, defense, sweep)
+├── fashionmnist-label-krum.ipynb     # Pair 2: label-flipping attack vs Custom Multi-Krum v3 (model, data, attack, defense, sweep)
+├── dashboard-nexusfl.ipynb           # Streamlit dashboard (5 tabs), launched from Kaggle via a cloudflared tunnel
+├── loader.py                         # reads and caches the CSV logs for the dashboard
+├── real_runs_pair1.csv               # Pair 1 telemetry logs (14 columns per client per round)
+├── real_runs_pair1.1.csv             # Pair 1 additional run logs
+├── real_runs_pair2.csv               # Pair 2 telemetry logs
+├── results/                          # extra result files
+├── docs/                             # report, slides, images
 ├── requirements.txt
 └── README.md
 ```
 
+The attacks (`scaling_attack`, `LabelFlippingDataset`), defenses (`TrustDefenseStrategy`, `TrustTracker`, `MultiKrumStrategy v3`), the logger (`LoggingStrategy`) and the sweep runners are defined inside the two experiment notebooks.
+
 ## Setup and usage
 
-> TODO: confirm these commands against your code before publishing.
+The experiments were run as Kaggle notebooks on a free Tesla T4 GPU.
+
+1. Upload the notebooks to Kaggle, turn on the **GPU T4** accelerator, and enable internet.
+2. Run `fashionmnist-update-trust.ipynb` (Pair 1) and `fashionmnist-label-krum.ipynb` (Pair 2). Each notebook installs its own dependencies, runs the attacker-fraction sweep (about 45-90 s per run) and writes the CSV logs.
+3. Run `dashboard-nexusfl.ipynb`, keeping `loader.py` and the CSV files in the same working directory. It starts the Streamlit dashboard and shares it through a `cloudflared` tunnel.
+
+To run locally instead:
 
 ```bash
-git clone https://github.com/<your-username>/NexusFL.git
+git clone https://github.com/MANASWI-MENDHEKAR/NexusFL.git
 cd NexusFL
-python -m venv venv && source venv/bin/activate     # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+jupyter notebook
 ```
-
-Run an experiment sweep (a GPU is recommended; one 10-client, 10-12 round run takes about 45-90 s on a Kaggle T4):
-
-```bash
-python sweep_pair1.py     # update-scaling vs Trust-Score
-python sweep_pair2.py     # label-flipping vs Multi-Krum v3
-```
-
-Launch the dashboard on the logged CSVs:
-
-```bash
-streamlit run dashboard/app.py
-```
-
-To share it from a notebook (e.g. Kaggle), expose the Streamlit port with a `cloudflared` tunnel.
-
 ## How the system works
 
 1. The server sends the global model to 10 clients.
