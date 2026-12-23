@@ -1,4 +1,5 @@
 # NexusFL: Real-Time Attack-Defense Testbed for Federated Learning
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
 A modular testbed that **attacks** a federated learning (FL) system, **defends** it, and shows what happened round by round on a live dashboard. Built with [Flower](https://flower.ai), PyTorch and Streamlit.
 
